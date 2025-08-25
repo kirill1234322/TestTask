@@ -1,0 +1,70 @@
+﻿<Window x:Class="TestTaskSharp.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:TestTaskSharp"
+        mc:Ignorable="d"
+        Title="Расчет коммунальных услуг" Height="450" Width="800">
+    <Grid Margin="10"  >
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="600"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="70"/>
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="120"/>
+            <RowDefinition Height="*"/>
+
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0">
+            <StackPanel>
+                <TextBlock Text="Год"/>
+                <TextBox x:Name="txtYear" Width="80"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Месяц (1-12)"/>
+                <TextBox x:Name="txtMonth" Width="80"/>
+            </StackPanel>
+            <StackPanel>
+                <TextBlock Text="Проживающих"/>
+                <TextBox x:Name="txtResidents" Width="80"/>
+            </StackPanel>
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Vertical" Margin="0,10,0,10">
+            <TextBlock FontWeight="Bold" Text="Показания приборов учета"/>
+            <UniformGrid Columns="4" Rows="3" Margin="0,5,0,0">
+                <TextBlock Text="ХВС пред."/>
+                <TextBox x:Name="txtHwsPrev"/>
+                <TextBlock Text="ХВС тек."/>
+                <TextBox x:Name="txtHwsCurr"/>
+
+                <TextBlock Text="ГВС пред."/>
+                <TextBox x:Name="txtGwsPrev"/>
+                <TextBlock Text="ГВС тек."/>
+                <TextBox x:Name="txtGwsCurr"/>
+
+                <TextBlock Text="ЭЭ день пред."/>
+                <TextBox x:Name="txtDayPrev"/>
+                <TextBlock Text="ЭЭ день тек."/>
+                <TextBox x:Name="txtDayCurr"/>
+
+                <TextBlock Text="ЭЭ ночь пред."/>
+                <TextBox x:Name="txtNightPrev"/>
+                <TextBlock Text="ЭЭ ночь тек."/>
+                <TextBox x:Name="txtNightCurr"/>
+            </UniformGrid>
+        </StackPanel>
+
+        <DataGrid x:Name="dgResults" Grid.Row="2" Grid.RowSpan="3" AutoGenerateColumns="True" Margin="0,5,0,5" />
+
+        <Button Grid.Column="1" Grid.Row="2" VerticalAlignment="Top" Content="Рассчитать" Width="100" Height="30" Click="BtnCalculate_Click" />
+        <Button Grid.Column="1" Grid.Row="2" Content="Сохранить" Width="100" Height="30" Click="BtnSave_Click"  />
+        <TextBlock Grid.Column="1" Grid.Row="2" VerticalAlignment="Bottom" Text="Итого:"/>
+        <TextBlock Grid.Column="1" Grid.Row="2" VerticalAlignment="Bottom" HorizontalAlignment="Center"/>
+        <TextBlock Grid.Column="1" Grid.Row="2" HorizontalAlignment="Right" x:Name="txtTotal" FontSize="16" FontWeight="Bold" VerticalAlignment="Bottom"/>
+
+    </Grid>
+</Window>
